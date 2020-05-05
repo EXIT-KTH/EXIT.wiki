@@ -8,3 +8,8 @@ This guide assumes that the intended server has node.js, npm, and an SQL based d
 4. Start the system using 'sudo npm start'
 
 The system should now be accessible on port 80 on your device. 
+
+## System information
+The system uses automatic backups of the database that are synced with a git repository. They are run once a week using a cronjob to run a script that dumps the database to an sql file and then pushes it. 
+
+The device uses webhooks to automatically update the web application when there is a push to the master branch. This is listened for by another application, updateOnPush, that is run at startup.
